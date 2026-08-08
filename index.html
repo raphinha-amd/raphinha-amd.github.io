@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Raffi Ahmad - Full Stack Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              ink: "#0B0D12",
+              panel: "#12141C",
+              panel2: "#161923",
+              line: "#232838",
+              muted: "#8A8FA3",
+              php: "#8892BF",
+              phpdim: "#565C82",
+              laravel: "#FF2D20",
+            },
+            fontFamily: {
+              display: ['"Space Grotesk"', "sans-serif"],
+              body: ["Inter", "sans-serif"],
+              mono: ['"JetBrains Mono"', "monospace"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background-color: #0b0d12;
+      }
+      .bg-grid {
+        background-image:
+          linear-gradient(to right, #171a24 1px, transparent 1px),
+          linear-gradient(to bottom, #171a24 1px, transparent 1px);
+        background-size: 44px 44px;
+      }
+      .glow-php {
+        box-shadow:
+          0 0 0 1px rgba(136, 146, 191, 0.25),
+          0 0 60px -12px rgba(136, 146, 191, 0.35);
+      }
+      .caret {
+        display: inline-block;
+        width: 9px;
+        height: 1.1em;
+        background: #8892bf;
+        margin-left: 4px;
+        vertical-align: -2px;
+        animation: blink 1s steps(1) infinite;
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+      .type-line {
+        overflow: hidden;
+        white-space: nowrap;
+        width: 0;
+        animation: typing 2.4s steps(40, end) forwards;
+      }
+      @keyframes typing {
+        to {
+          width: 100%;
+        }
+      }
+      .fade-up {
+        opacity: 0;
+        transform: translateY(14px);
+        animation: fadeUp 0.7s ease forwards;
+      }
+      @keyframes fadeUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .delay-1 {
+        animation-delay: 0.1s;
+      }
+      .delay-2 {
+        animation-delay: 0.25s;
+      }
+      .delay-3 {
+        animation-delay: 0.4s;
+      }
+      .delay-4 {
+        animation-delay: 0.55s;
+      }
+      .php-tag::before {
+        content: "<?php";
+        color: #565c82;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.05em;
+        display: block;
+        margin-bottom: 2px;
+      }
+      ::selection {
+        background: #8892bf;
+        color: #0b0d12;
+      }
+    </style>
+  </head>
+  <body class="bg-ink text-slate-200 font-body antialiased">
+    <!-- NAV -->
+    <header
+      class="sticky top-0 z-50 border-b border-line/80 bg-ink/85 backdrop-blur"
+    >
+      <div
+        class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between"
+      >
+        <a
+          href="#home"
+          class="font-mono text-sm sm:text-base tracking-tight text-slate-100"
+        >
+          <span class="text-php">&lt;?php</span>
+          <span class="font-semibold">rafinha</span
+          ><span class="text-laravel">::</span
+          ><span class="text-muted">dev()</span>
+        </a>
+        <nav
+          class="hidden md:flex items-center gap-8 font-mono text-[13px] text-muted"
+        >
+          <a
+            href="#home"
+            class="hover:text-slate-100 transition-colors text-slate-100 relative pb-1"
+            >Home<span
+              class="absolute left-0 -bottom-[1px] w-full h-px bg-php"
+            ></span
+          ></a>
+          <a href="#projects" class="hover:text-slate-100 transition-colors"
+            >Projects</a
+          >
+          <a href="#about" class="hover:text-slate-100 transition-colors"
+            >About</a
+          >
+          <a href="#stack" class="hover:text-slate-100 transition-colors"
+            >Stack</a
+          >
+          <a href="#contact" class="hover:text-slate-100 transition-colors"
+            >Contact</a
+          >
+        </nav>
+        <a
+          href="#contact"
+          class="hidden md:inline-flex items-center gap-2 border border-line px-4 py-2 font-mono text-[13px] text-slate-100 hover:border-php hover:text-php transition-colors"
+        >
+          resume.pdf
+        </a>
+        <button
+          id="menuBtn"
+          class="md:hidden text-slate-200 p-2 -mr-2"
+          aria-label="Buka menu"
+        >
+          <svg
+            id="iconOpen"
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-6 w-6"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+          </svg>
+          <svg
+            id="iconClose"
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-6 w-6 hidden"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M6 18L18 6M6 6l12 12"
+            />
+          </svg>
+        </button>
+      </div>
+      <div
+        id="mobileMenu"
+        class="md:hidden hidden border-t border-line bg-ink font-mono text-sm"
+      >
+        <div class="px-5 py-4 flex flex-col gap-4 text-muted">
+          <a href="#home" class="text-slate-100">Home</a>
+          <a href="#projects">Projects</a>
+          <a href="#about">About</a>
+          <a href="#stack">Stack</a>
+          <a href="#contact">Contact</a>
+          <a
+            href="#contact"
+            class="mt-2 border border-line px-4 py-2 text-slate-100 text-center"
+            >resume.pdf</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section id="home" class="relative bg-grid overflow-hidden">
+      <div
+        class="absolute inset-0 bg-gradient-to-b from-ink via-transparent to-ink pointer-events-none"
+      ></div>
+      <div
+        class="max-w-7xl mx-auto px-5 sm:px-8 pt-16 pb-20 sm:pt-24 sm:pb-28 relative"
+      >
+        <div class="grid lg:grid-cols-[1.15fr_0.85fr] gap-14 items-center">
+          <div>
+            <p
+              class="fade-up font-mono text-xs sm:text-sm text-php tracking-widest mb-5"
+            >
+              // index.php — DEVELOPER PROFILE
+            </p>
+            <h1
+              class="fade-up delay-1 font-display font-semibold text-[2.5rem] leading-[1.08] sm:text-6xl sm:leading-[1.06] text-slate-50"
+            >
+              PHP full-stack
+              <span
+                class="block text-transparent bg-clip-text bg-gradient-to-r from-php to-slate-100"
+                >Developer.</span
+              >
+            </h1>
+            <p
+              class="fade-up delay-2 mt-6 text-muted text-base sm:text-lg max-w-xl leading-relaxed"
+            >
+              I’m Raffi, a PHP Full Stack Developer who builds systems ranging
+              from database queries to user-facing interfaces. My focus is on
+              clean code, scalable architecture, and applications that remain
+              stable under real-world traffic loads.
+            </p>
+            <div class="fade-up delay-3 mt-9 flex flex-wrap gap-3">
+              <a
+                href="#projects"
+                class="bg-php text-ink font-mono text-sm font-semibold px-6 py-3 hover:bg-slate-100 transition-colors"
+                >View My Projects</a
+              >
+              <a
+                href="#contact"
+                class="border border-line px-6 py-3 font-mono text-sm text-slate-100 hover:border-php hover:text-php transition-colors"
+                >$ contact --now</a
+              >
+            </div>
+            <!-- <div
+              class="fade-up delay-4 mt-10 flex items-center gap-6 font-mono text-xs text-muted"
+            >
+              <span>5+ tahun pengalaman</span>
+              <span class="w-1 h-1 rounded-full bg-line"></span>
+              <span>40+ proyek dirilis</span>
+            </div> -->
+          </div>
+
+          <!-- terminal signature -->
+          <div class="fade-up delay-2">
+            <div class="border border-line bg-panel glow-php">
+              <div
+                class="flex items-center gap-2 px-4 py-3 border-b border-line bg-panel2"
+              >
+                <span class="w-2.5 h-2.5 rounded-full bg-[#ff5f57]"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#febc2e]"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#28c840]"></span>
+                <span class="ml-3 font-mono text-xs text-muted"
+                  >bash — php artisan</span
+                >
+              </div>
+              <div class="p-5 font-mono text-[13px] leading-7 text-slate-300">
+                <p><span class="text-php">$</span> php artisan about</p>
+                <p class="text-muted">┌────────────────────────────┐</p>
+                <p class="text-muted">
+                  │ <span class="text-slate-200">Name</span> ............ Raffi
+                  Ahmad │
+                </p>
+                <p class="text-muted">
+                  │ <span class="text-slate-200">Role</span> ............ Full
+                  Stack Dev │
+                </p>
+                <p class="text-muted">
+                  │ <span class="text-slate-200">Stack</span> ........... PHP /
+                  Laravel │
+                </p>
+                <p class="text-muted">
+                  │ <span class="text-slate-200">Status</span> ..........
+                  <span class="text-[#28c840]">Available</span> │
+                </p>
+                <p class="text-muted">└────────────────────────────┘</p>
+                <p class="mt-3">
+                  <span class="text-php">$</span> php artisan serve<span
+                    class="caret"
+                  ></span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PROJECTS -->
+    <section id="projects" class="border-t border-line">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+        <p class="font-mono text-xs text-php tracking-widest mb-2">
+          ~/projects/index.php
+        </p>
+        <h2
+          class="font-display font-semibold text-3xl sm:text-4xl text-slate-50 mb-10"
+        >
+          Featured Projects
+        </h2>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- card 1 -->
+          <div
+            class="border border-line bg-panel flex flex-col hover:border-php/60 transition-colors"
+          >
+            <div
+              class="flex items-center gap-2 px-4 py-2.5 border-b border-line bg-panel2"
+            >
+              <span class="w-2 h-2 rounded-full bg-[#ff5f57]"></span>
+              <span class="w-2 h-2 rounded-full bg-[#febc2e]"></span>
+              <span class="w-2 h-2 rounded-full bg-[#28c840]"></span>
+              <span class="ml-2 font-mono text-[11px] text-muted"
+                >ecommerce.php</span
+              >
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <h3
+                class="font-display font-semibold text-slate-100 text-lg mb-2"
+              >
+                Platform E-Commerce B2B
+              </h3>
+              <p class="text-muted text-sm leading-relaxed flex-1">
+                Sistem katalog, keranjang, dan pembayaran untuk 12.000+
+                transaksi bulanan dengan caching Redis untuk mempercepat
+                katalog.
+              </p>
+              <div class="flex flex-wrap gap-2 mt-4 mb-4">
+                <span
+                  class="font-mono text-[11px] px-2 py-1 border border-line text-php"
+                  >Laravel</span
+                >
+                <span
+                  class="font-mono text-[11px] px-2 py-1 border border-line text-php"
+                  >MySQL</span
+                >
+                <span
+                  class="font-mono text-[11px] px-2 py-1 border border-line text-php"
+                  >Redis</span
+                >
+              </div>
+              <div
+                class="flex gap-4 font-mono text-[12px] text-muted border-t border-line pt-3"
+              >
+                <span class="hover:text-php cursor-pointer">↗ Demo</span>
+                <span class="hover:text-php cursor-pointer"
+                  >&lt;/&gt; Kode</span
+                >
+              </div>
+            </div>
+          </div>
+          <!-- card 2 -->
+          <div
+            class="border border-line bg-panel flex flex-col hover:border-php/60 transition-colors"
+          >
+            <div
+              class="flex items-center gap-2 px-4 py-2.5 border-b border-line bg-panel2"
+            >
+              <span class="w-2 h-2 rounded-full bg-[#ff5f57]"></span>
+              <span class="w-2 h-2 rounded-full bg-[#febc2e]"></span>
+              <span class="w-2 h-2 rounded-full bg-[#28c840]"></span>
+              <span class="ml-2 font-mono text-[11px] text-muted"
+                >pos-system.php</span
+              >
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <h3
+                class="font-display font-semibold text-slate-100 text-lg mb-2"
+              >
+                Sistem Kasir Multi-Cabang
+              </h3>
+              <p class="text-muted text-sm leading-relaxed flex-1">
+                Aplikasi POS offline-first dengan sinkronisasi stok real-time
+                antar 30 cabang lewat REST API dan queue worker.
+              </p>
+              <div class="flex flex-wrap gap-2 mt-4 mb-4">
+                <span
+                  class="font-mono text-[11px] px-2 py-1 border border-line text-php"
+                  >CodeIgniter</span
+                >
+                <span
+                  class="font-mono text-[11px] px-2 py-1 border border-line text-php"
+                  >MySQL</span
+                >
+                <span
+                  class="font-mono text-[11px] px-2 py-1 border border-line text-php"
+                  >jQuery</span
+                >
+              </div>
+              <div
+                class="flex gap-4 font-mono text-[12px] text-muted border-t border-line pt-3"
+              >
+                <span class="hover:text-php cursor-pointer">↗ Demo</span>
+                <span class="hover:text-php cursor-pointer"
+                  >&lt;/&gt; Kode</span
+                >
+              </div>
+            </div>
+          </div>
+          <!-- card 3 -->
+          <div
+            class="border border-line bg-panel flex flex-col hover:border-php/60 transition-colors sm:col-span-2 lg:col-span-1"
+          >
+            <div
+              class="flex items-center gap-2 px-4 py-2.5 border-b border-line bg-panel2"
+            >
+              <span class="w-2 h-2 rounded-full bg-[#ff5f57]"></span>
+              <span class="w-2 h-2 rounded-full bg-[#febc2e]"></span>
+              <span class="w-2 h-2 rounded-full bg-[#28c840]"></span>
+              <span class="ml-2 font-mono text-[11px] text-muted"
+                >api-gateway.php</span
+              >
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <h3
+                class="font-display font-semibold text-slate-100 text-lg mb-2"
+              >
+                REST API Gateway Internal
+              </h3>
+              <p class="text-muted text-sm leading-relaxed flex-1">
+                Lapisan API terpusat yang menyatukan 6 layanan internal, lengkap
+                dengan rate limiting dan dokumentasi OpenAPI.
+              </p>
+              <div class="flex flex-wrap gap-2 mt-4 mb-4">
+                <span
+                  class="font-mono text-[11px] px-2 py-1 border border-line text-php"
+                  >Lumen</span
+                >
+                <span
+                  class="font-mono text-[11px] px-2 py-1 border border-line text-php"
+                  >Docker</span
+                >
+                <span
+                  class="font-mono text-[11px] px-2 py-1 border border-line text-php"
+                  >JWT</span
+                >
+              </div>
+              <div
+                class="flex gap-4 font-mono text-[12px] text-muted border-t border-line pt-3"
+              >
+                <span class="text-muted/70">🔒 Internal</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT + TIMELINE -->
+    <section id="about" class="border-t border-line">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+        <p class="font-mono text-xs text-php tracking-widest mb-2">
+          ~/about.php
+        </p>
+        <h2
+          class="font-display font-semibold text-3xl sm:text-4xl text-slate-50 mb-10"
+        >
+          Everything about me
+        </h2>
+
+        <div class="grid lg:grid-cols-2 gap-5">
+          <!-- timeline -->
+          <div class="border border-line bg-panel">
+            <div
+              class="flex items-center gap-2 px-4 py-3 border-b border-line bg-panel2"
+            >
+              <span class="w-2.5 h-2.5 rounded-full bg-[#ff5f57]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#febc2e]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#28c840]"></span>
+              <span class="ml-3 font-mono text-xs text-muted"
+                >~/experience.log</span
+              >
+            </div>
+            <div class="p-6">
+              <h3
+                class="font-display font-semibold text-lg text-slate-100 mb-6"
+              >
+                Educational Background
+              </h3>
+              <ol class="relative border-l border-line ml-1.5">
+                <li class="mb-8 ml-6">
+                  <span
+                    class="absolute -left-[7px] w-3 h-3 rounded-full bg-php ring-4 ring-panel"
+                  ></span>
+                  <p class="font-mono text-xs text-muted mb-1">2025 — Now</p>
+                  <h4 class="font-semibold text-slate-100">
+                    Bachelor's Degree in Information Systems
+                  </h4>
+                  <p class="text-sm text-muted">
+                    Bina Sarana Informatika University
+                  </p>
+                  <p class="text-sm text-muted mt-1.5 leading-relaxed">
+                    I am an Information Systems student who is passionate about
+                    technology and highly motivated to become an IT expert.
+                  </p>
+                </li>
+                <li class="mb-8 ml-6">
+                  <span
+                    class="absolute -left-[7px] w-3 h-3 rounded-full bg-line ring-4 ring-panel"
+                  ></span>
+                  <p class="font-mono text-xs text-muted mb-1">2022 — 2025</p>
+                  <h4 class="font-semibold text-slate-100">
+                    Software Engineering Graduate
+                  </h4>
+                  <p class="text-sm text-muted">SMKN 2 Sukabumi</p>
+                  <p class="text-sm text-muted mt-1.5 leading-relaxed">
+                    A Software Engineering graduate with competence in the
+                    field.
+                  </p>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- philosophy / composer.json style -->
+          <div class="border border-line bg-panel">
+            <div
+              class="flex items-center gap-2 px-4 py-3 border-b border-line bg-panel2"
+            >
+              <span class="w-2.5 h-2.5 rounded-full bg-[#ff5f57]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#febc2e]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#28c840]"></span>
+              <span class="ml-3 font-mono text-xs text-muted"
+                >composer.json</span
+              >
+            </div>
+            <div class="p-6 font-mono text-[13px] leading-7 text-slate-300">
+              <p><span class="text-php">{</span></p>
+              <p class="pl-4">
+                <span class="text-slate-100">"philosophy"</span>:
+                <span class="text-[#28c840]">"Clean and extensible code,"</span>
+              </p>
+              <p class="pl-4">
+                <span class="text-slate-100">"priority"</span>: [
+              </p>
+              <p class="pl-8 text-muted">"optimized query",</p>
+              <p class="pl-8 text-muted">"neat architecture",</p>
+              <p class="pl-8 text-muted">"Testing before deployment"</p>
+              <p class="pl-4">],</p>
+              <p class="pl-4">
+                <span class="text-slate-100">"implementation"</span>:
+                <span class="text-[#28c840]"
+                  >"Conduct a needs analysis, get to work!"</span
+                >
+              </p>
+              <p><span class="text-php">}</span></p>
+              <p class="mt-5 text-muted leading-relaxed font-body text-sm">
+                I believe a good application starts with a sound database schema
+                not a last-minute patchwork job. From there, a stable backend
+                can support any frontend without needing a complete overhaul.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECH STACK -->
+    <section id="stack" class="border-t border-line">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+        <p class="font-mono text-xs text-php tracking-widest mb-2">
+          ~/stack.json
+        </p>
+        <h2
+          class="font-display font-semibold text-3xl sm:text-4xl text-slate-50 mb-10"
+        >
+          Tools and Framework Used
+        </h2>
+
+        <div class="grid sm:grid-cols-3 gap-5">
+          <div class="border border-line bg-panel p-6">
+            <h3 class="font-mono text-xs text-muted tracking-widest mb-4">
+              BACKEND & DATABASE
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="font-mono text-xs px-3 py-1.5 border border-line text-slate-200"
+                ><span class="text-php">●</span> PHP</span
+              >
+              <span
+                class="font-mono text-xs px-3 py-1.5 border border-line text-slate-200"
+                ><span class="text-laravel">●</span> Laravel</span
+              >
+              <span
+                class="font-mono text-xs px-3 py-1.5 border border-line text-slate-200"
+                >MySQL</span
+              >
+            </div>
+          </div>
+          <div class="border border-line bg-panel p-6">
+            <h3 class="font-mono text-xs text-muted tracking-widest mb-4">
+              FRONTEND
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="font-mono text-xs px-3 py-1.5 border border-line text-slate-200"
+                ><span class="text-php">●</span> Blade</span
+              >
+              <span
+                class="font-mono text-xs px-3 py-1.5 border border-line text-slate-200"
+                >React</span
+              >
+              <span
+                class="font-mono text-xs px-3 py-1.5 border border-line text-slate-200"
+                >Tailwind CSS</span
+              >
+              <span
+                class="font-mono text-xs px-3 py-1.5 border border-line text-slate-200"
+                >jQuery</span
+              >
+            </div>
+          </div>
+          <div class="border border-line bg-panel p-6">
+            <h3 class="font-mono text-xs text-muted tracking-widest mb-4">
+              DEVOPS & TOOLS
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="font-mono text-xs px-3 py-1.5 border border-line text-slate-200"
+                >Docker</span
+              >
+              <span
+                class="font-mono text-xs px-3 py-1.5 border border-line text-slate-200"
+                >Composer</span
+              >
+              <span
+                class="font-mono text-xs px-3 py-1.5 border border-line text-slate-200"
+                ><span class="text-php">●</span> Git</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="border-t border-line">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
+        <div
+          class="border border-line bg-panel px-6 py-14 sm:py-16 text-center"
+        >
+          <p class="font-mono text-xs text-php tracking-widest mb-4">
+            // READY TO DEPLOY
+          </p>
+          <h2
+            class="font-display font-semibold text-2xl sm:text-4xl text-slate-50 max-w-2xl mx-auto"
+          >
+            Do you have a system that needs to be built or streamlined?
+          </h2>
+          <p class="text-muted mt-4 max-w-xl mx-auto">
+            Open to freelance projects, short-term contracts, or long-term team
+            collaborations.
+          </p>
+          <a
+            href="#contact"
+            class="inline-block mt-8 bg-php text-ink font-mono text-sm font-semibold px-7 py-3 hover:bg-slate-100 transition-colors"
+            >Start a conversation</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="border-t border-line">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+        <p class="font-mono text-xs text-php tracking-widest mb-2">
+          ~/contact/message.php
+        </p>
+        <h2
+          class="font-display font-semibold text-3xl sm:text-4xl text-slate-50 mb-10"
+        >
+          Contact Me
+        </h2>
+
+        <div class="grid lg:grid-cols-[1.3fr_0.9fr] gap-5">
+          <form class="border border-line bg-panel">
+            <div
+              class="flex items-center gap-2 px-4 py-3 border-b border-line bg-panel2"
+            >
+              <span class="w-2.5 h-2.5 rounded-full bg-[#ff5f57]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#febc2e]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#28c840]"></span>
+              <span class="ml-3 font-mono text-xs text-muted"
+                >POST /contact/send</span
+              >
+            </div>
+            <div class="p-6 grid sm:grid-cols-2 gap-5">
+              <div class="sm:col-span-1">
+                <label class="font-mono text-xs text-muted block mb-2"
+                  >Name</label
+                >
+                <input
+                  type="text"
+                  placeholder="Your Name"
+                  class="w-full bg-transparent border-b border-line py-2 text-slate-200 text-sm focus:outline-none focus:border-php placeholder:text-slate-600"
+                />
+              </div>
+              <div class="sm:col-span-1">
+                <label class="font-mono text-xs text-muted block mb-2"
+                  >Email</label
+                >
+                <input
+                  type="email"
+                  placeholder="Your Email"
+                  class="w-full bg-transparent border-b border-line py-2 text-slate-200 text-sm focus:outline-none focus:border-php placeholder:text-slate-600"
+                />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="font-mono text-xs text-muted block mb-2"
+                  >Subject</label
+                >
+                <input
+                  type="text"
+                  placeholder="Project Consultation"
+                  class="w-full bg-transparent border-b border-line py-2 text-slate-200 text-sm focus:outline-none focus:border-php placeholder:text-slate-600"
+                />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="font-mono text-xs text-muted block mb-2"
+                  >Message</label
+                >
+                <textarea
+                  rows="4"
+                  placeholder="Tell us about your project..."
+                  class="w-full bg-transparent border-b border-line py-2 text-slate-200 text-sm focus:outline-none focus:border-php placeholder:text-slate-600 resize-none"
+                ></textarea>
+              </div>
+              <div class="sm:col-span-2">
+                <button
+                  type="button"
+                  class="bg-php text-ink font-mono text-sm font-semibold px-6 py-3 hover:bg-slate-100 transition-colors"
+                >
+                  Send Message ▷
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <div class="flex flex-col gap-5">
+            <div class="border border-line bg-panel p-6">
+              <h3 class="font-display font-semibold text-slate-100 mb-4">
+                Contact Information
+              </h3>
+              <p class="font-mono text-xs text-muted mb-1">Email</p>
+              <p class="text-slate-200 mb-4">rafinha.amd1877@gmail.com</p>
+              <p class="font-mono text-xs text-muted mb-1">Location</p>
+              <p class="text-slate-200">
+                Sukabumi, West Java, Indonesia — remote friendly
+              </p>
+            </div>
+            <div class="border border-line bg-panel p-6 flex-1">
+              <h3 class="font-display font-semibold text-slate-100 mb-2">
+                Response Time
+              </h3>
+              <p class="text-muted text-sm leading-relaxed">
+                Usually replies within 1×24 business hours. For urgent matters,
+                please include project deadlines in your message.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-line">
+      <div
+        class="max-w-7xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4"
+      >
+        <p class="font-mono text-xs text-muted">
+          © 2026 Raffi ahmad.
+        </p>
+        <div class="flex gap-5 font-mono text-xs text-muted">
+          <a href="#" class="hover:text-php">GitHub</a>
+          <a href="#" class="hover:text-php">LinkedIn</a>
+          <a href="#" class="hover:text-php">Twitter</a>
+          <a href="#" class="hover:text-php">Source</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const menuBtn = document.getElementById("menuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+      const iconOpen = document.getElementById("iconOpen");
+      const iconClose = document.getElementById("iconClose");
+      menuBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+        iconOpen.classList.toggle("hidden");
+        iconClose.classList.toggle("hidden");
+      });
+      document.querySelectorAll("#mobileMenu a").forEach((a) => {
+        a.addEventListener("click", () => {
+          mobileMenu.classList.add("hidden");
+          iconOpen.classList.remove("hidden");
+          iconClose.classList.add("hidden");
+        });
+      });
+    </script>
+  </body>
+</html>
